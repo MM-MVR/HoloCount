@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="HoloCount: A Holistic Visual Counting Benchmark for MLLMs">
+  <meta name="description" content="HoloCount is a holistic benchmark for evaluating visual counting in Multimodal Large Language Models, featuring 2,480 QA pairs across 20 fine-grained subsets organized in a three-level hierarchical taxonomy.">
+  <meta name="keywords" content="visual counting, benchmark, multimodal large language models, MLLMs, object counting">
+  <meta name="author" content="Jinhong Deng, Limeng Qiao, Guanglu Wan">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HoloCount">
+  <meta property="og:title" content="HoloCount: A Holistic Visual Counting Benchmark for MLLMs">
+  <meta property="og:description" content="HoloCount is a holistic benchmark for evaluating visual counting in Multimodal Large Language Models, featuring 2,480 QA pairs across 20 fine-grained subsets.">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HoloCount: A Holistic Visual Counting Benchmark for MLLMs">
+  <meta name="twitter:description" content="HoloCount is a holistic benchmark for evaluating visual counting in MLLMs with 2,480 QA pairs across 20 fine-grained subsets.">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="HoloCount: A Holistic Visual Counting Benchmark for MLLMs">
+  <meta name="citation_author" content="Deng, Jinhong">
+  <meta name="citation_author" content="Qiao, Limeng">
+  <meta name="citation_author" content="Wan, Guanglu">
+  <meta name="citation_publication_date" content="2026">
+
+  <title>HoloCount: A Holistic Visual Counting Benchmark for MLLMs</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+
+  <!-- Critical CSS -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <style>
+    /* Custom styles for HoloCount */
+    .table-container {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    }
+    .table-container table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .table-container th, .table-container td {
+      padding: 0.5rem 0.6rem;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .table-container th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .table-container tr:hover {
+      background: #f8fafc;
+    }
+    .table-container .group-header {
+      background: #e2e8f0;
+      font-weight: 600;
+      text-align: left;
+      padding-left: 1rem;
+    }
+    .highlight-best { font-weight: 700; }
+    .highlight-second { text-decoration: underline; }
+    .section-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: #1e293b;
+    }
+    .section-content h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: #334155;
+    }
+    .figure-container {
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .figure-container img,
+    .figure-container object {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    }
+    .figure-caption {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #64748b;
+      font-style: italic;
+    }
+    .taxonomy-list {
+      list-style: none;
+      padding: 0;
+    }
+    .taxonomy-list > li {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      border-left: 3px solid #2563eb;
+    }
+    .taxonomy-list > li strong {
+      color: #1e293b;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #2563eb;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-top: 0.5rem;
+    }
+    .finding-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .finding-box strong {
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">HoloCount: A Holistic Visual Counting Benchmark for MLLMs</h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="#" target="_blank">Jinhong Deng</a>,</span>
+              <span class="author-block">
+                <a href="#" target="_blank">Limeng Qiao</a>,</span>
+              <span class="author-block">
+                <a href="#" target="_blank">Guanglu Wan</a>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Meituan</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="#" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://github.com/kinredon/HoloCount" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="#" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 95 88" fill="white">
+                      <path d="M47.2 0C24.5 0 6.2 18.3 6.2 41v17.5C6.2 76.8 21 88 36.8 88c8.8 0 16.8-4.3 21.7-11.5C62 69 55.3 59.5 47.2 59.5S32.4 69 35.7 76.5c-5.5-2-9.5-7.3-9.5-13.5V41c0-11.6 9.4-21 21-21s21 9.4 21 21v22c0 6.2-4 11.5-9.5 13.5 3.3-7.5-3.4-17-11.5-17s-20.8 9.5-17.5 17C34 83.7 42 88 50.8 88 66.6 88 81.4 76.8 81.4 58.5V41C81.4 18.3 63.1 0 47.2 0z"/>
+                      <circle cx="33" cy="41" r="5"/>
+                      <circle cx="61" cy="41" r="5"/>
+                    </svg>
+                  </span>
+                  <span>Dataset</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="#" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Statistics -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">2,480</div>
+            <div class="stat-label">QA Pairs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">20</div>
+            <div class="stat-label">Fine-grained Subsets</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1,481</div>
+            <div class="stat-label">Visual Concepts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Models Evaluated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Visual counting is a fundamental pillar of multimodal intelligence, requiring a seamless integration of fine-grained grounding and spatial reasoning. While Multimodal Large Language Models (MLLMs) have achieved remarkable success in qualitative scene understanding, their quantitative precision remains a significant bottleneck, often characterized by persistent numerical hallucinations. Existing counting benchmarks primarily focus on basic perception in simplified contexts, failing to capture the complex failure modes that emerge under logical constraints or adversarial conditions. To address these limitations, we introduce <strong>HoloCount</strong>, a holistic and diagnostically rich benchmark structured around a three-level hierarchical taxonomy. HoloCount evaluates MLLMs across: (1) <strong>Semantic Counting</strong>, focusing on atomic and property-based enumeration; (2) <strong>Analytical Counting</strong>, assessing logical composition through spatial and set-based reasoning; and (3) <strong>Robustness Testing</strong>, probing model integrity against adverse scenarios and grounded counter-priors, such as high-density scenes and linguistic biases. Through an exhaustive evaluation of over 20 state-of-the-art MLLMs, we reveal a critical performance gap: even top-tier models degrade significantly as tasks transition from perception to complex analytical reasoning and adverse scenarios.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Taxonomy Overview (Figure 1) -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Benchmark Taxonomy</h2>
+      <div class="content has-text-justified section-content">
+        <div class="figure-container">
+          <img src="static/images/fig1_v2.png" alt="Taxonomy overview of the HoloCount benchmark" />
+          <p class="figure-caption">Taxonomy overview of the HoloCount benchmark. The dataset features a three-level hierarchical taxonomy containing 2,480 QA pairs across 20 fine-grained counting tasks.</p>
+        </div>
+
+        <p>HoloCount is organized around a three-level hierarchical taxonomy that shifts the focus from mere superficial perception to the advanced cognitive processing and environmental resilience required for true numerical grounding:</p>
+
+        <ul class="taxonomy-list">
+          <li>
+            <strong>Semantic Counting (6 subsets)</strong> &mdash; assesses foundational skills through atomic counting and property-based filtering, testing the model's ability to isolate target objects by fine-grained attributes such as chromatic properties, material, scale, action &amp; state, and general semantics.
+          </li>
+          <li>
+            <strong>Analytical Counting (7 subsets)</strong> &mdash; examines the interplay of vision and logic through spatial-based reasoning (Visual-Prompt Region Grounding, Coordinate-Prompt Region Grounding, Relative Canonical Orientation) and set-based logic reasoning (Differential Comparison, Joint-Set Aggregation, Complementary Exclusion, Categorical Cardinality).
+          </li>
+          <li>
+            <strong>Robustness Testing (7 subsets)</strong> &mdash; probes the systemic limits of model reliability under adverse perceptual domains (high-density scenes, aerial perspectives, small-scale objects, occlusion) and deceptive counter-priors (null-target prompting, linguistic prior conflict, visual distractor illusion).
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Example Tasks (Figure 2) -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Example Tasks</h2>
+      <div class="figure-container">
+        <img src="static/images/fig2.png" alt="Example tasks from the HoloCount benchmark" />
+        <p class="figure-caption">Example tasks from the HoloCount benchmark, which comprises 20 fine-grained subtasks spanning Semantic Counting, Analytical Counting, and Robustness Testing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Curation -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Data Curation Pipeline</h2>
+      <div class="content has-text-justified section-content">
+        <div class="figure-container">
+          <img src="static/images/fig3.png" alt="The general data curation pipeline of the HoloCount benchmark" />
+          <p class="figure-caption">The general data curation pipeline of the HoloCount benchmark.</p>
+        </div>
+
+        <p>To ensure diversity, difficulty, and diagnostic depth, we implement a multi-stage data curation pipeline with rigorous human-in-the-loop verification:</p>
+
+        <ol>
+          <li><strong>Data Collection/Generation</strong> &mdash; We adaptively collect images from the internet, detection datasets, specialized benchmarks, and manual synthesis for specific purposes.</li>
+          <li><strong>Data Cleaning and Filtering</strong> &mdash; We exclude images with extreme sizes or aspect ratios, and images where target objects occupy extreme scales.</li>
+          <li><strong>QA Generation and Filtering</strong> &mdash; We use advanced MLLMs to generate QA pairs and employ another model to verify correctness.</li>
+          <li><strong>Rigorous Human Verification</strong> &mdash; Each sample undergoes manual review by expert annotators to correct numerical inaccuracies and ensure linguistically natural, unambiguous queries.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Results -->
+  <section class="section hero is-light">
+    <div class="container" style="max-width: 1200px;">
+      <h2 class="title is-3 has-text-centered">Main Results</h2>
+      <div class="content section-content">
+        <p style="text-align: center; margin-bottom: 1.5rem; color: #64748b;">Performance comparison of state-of-the-art MLLMs on HoloCount. <strong>Bold</strong> and <u>underline</u> denote the best and second-best results.</p>
+        <div class="figure-container">
+          <img src="static/images/main_results.png" alt="Main results on HoloCount benchmark" style="width:100%;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Findings -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Key Findings</h2>
+      <div class="content has-text-justified section-content">
+
+        <div class="finding-box">
+          <strong>Overall Performance:</strong> The most advanced open-source models now rival or even surpass proprietary systems. The top open-source entry, Qwen3.5-397B-A17B, achieves a macro average of 76.9%, while leading closed-source models Gemini-3-Flash-Preview and Gemini-3.1-Pro-Preview reach 74.8% and 74.7%, respectively.
+        </div>
+
+        <div class="finding-box">
+          <strong>Catastrophic Failure in High-Density Scenes:</strong> Counting in dense scenarios remains a universal weakness. Even Qwen3.5-27B achieves only 20.0% on this subset while exceeding 80% on most others. Most models score below 10%, revealing that current vision encoders cannot maintain fine-grained spatial distinctions when objects heavily overlap.
+        </div>
+
+        <div class="finding-box">
+          <strong>Logical Execution vs. Perception Disconnect:</strong> A clear dissociation exists between atomic counting and higher-order analytical tasks. Nearly all models exceed 85% on Atomic Counting, but drop sharply on tasks requiring set operations or comparisons. For instance, InternVL3.5-38B falls from 79.7% to 35.0% on Differential Comparison.
+        </div>
+
+        <div class="finding-box">
+          <strong>Inverse Performance Paradox in Null-Target:</strong> Smaller models often outperform advanced proprietary engines when counting absent objects. Qwen3-VL-8B achieves 96.4%, while Gemini-3.1-Pro-Preview collapses to 55.2%, suggesting that aggressive optimization for scene description inadvertently increases over-confidence.
+        </div>
+
+        <div class="finding-box">
+          <strong>Resisting Linguistic Priors:</strong> Most models perform poorly (20-40%) when language priors conflict with visual evidence. The Gemini-3 series stands out with 69.9-73.6%, implying a stronger vision-first arbitration mechanism.
+        </div>
+
+        <div class="finding-box">
+          <strong>Impact of Thinking Mode:</strong> Extended thinking consistently improves counting accuracy across all model scales, with gains of 10.6 to 15.4 absolute percentage points. Smaller models benefit more (4B: +15.4), suggesting counting tasks require deliberate step-by-step reasoning.
+        </div>
+
+      </div>
+
+      <!-- Thinking mode figure -->
+      <div class="figure-container">
+        <img src="static/images/thinking_vs_nothink.png" alt="Thinking vs Non-thinking comparison" style="max-width:70%;" />
+        <p class="figure-caption">Comparison of Qwen3.5 models in thinking versus non-thinking (instruct) mode on HoloCount. Thinking mode consistently improves counting accuracy across all model scales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dataset Statistics Table -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Dataset Composition</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr><th style="text-align:left;">Subset</th><th>Number</th><th style="text-align:left;">Subset</th><th>Number</th></tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="4" class="group-header">Semantic Counting</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Atomic Counting (Atom.)</td><td>182</td><td style="text-align:left;">&nbsp;&nbsp;Scale Attribution (Scale)</td><td>100</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Chromatic Attribution (Chrom.)</td><td>202</td><td style="text-align:left;">&nbsp;&nbsp;Action & State Attribution (Act.&St.)</td><td>102</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Material Attribution (Mater.)</td><td>101</td><td style="text-align:left;">&nbsp;&nbsp;General Semantic Attribution (Gen.)</td><td>101</td></tr>
+            <tr><td colspan="4" class="group-header">Analytical Counting</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Visual-Prompt Region Grounding (Vis.)</td><td>102</td><td style="text-align:left;">&nbsp;&nbsp;Differential Comparison (Diff.)</td><td>100</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Coordinate-Prompt Region Grounding (Coord.)</td><td>78</td><td style="text-align:left;">&nbsp;&nbsp;Joint-Set Aggregation (Aggr.)</td><td>100</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Relative Canonical Orientation (Orient.)</td><td>84</td><td style="text-align:left;">&nbsp;&nbsp;Complementary Exclusion (Excl.)</td><td>101</td></tr>
+            <tr><td style="text-align:left;"></td><td></td><td style="text-align:left;">&nbsp;&nbsp;Categorical Cardinality (Categ.)</td><td>101</td></tr>
+            <tr><td colspan="4" class="group-header">Robustness Testing</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;High-Density Enumeration (Dense)</td><td>100</td><td style="text-align:left;">&nbsp;&nbsp;Null-Target Prompting (Null.T.)</td><td>250</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Aerial Perspective Shift (Aerial)</td><td>109</td><td style="text-align:left;">&nbsp;&nbsp;Linguistic Prior Conflict (Ling.P.)</td><td>163</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Small-Scale Enumeration (Small)</td><td>101</td><td style="text-align:left;">&nbsp;&nbsp;Visual Distractor Illusion (Vis.D.)</td><td>200</td></tr>
+            <tr><td style="text-align:left;">&nbsp;&nbsp;Partial Object Occlusion (Occl.)</td><td>103</td><td style="text-align:left;"></td><td></td></tr>
+            <tr style="font-weight:700; border-top: 2px solid #1e293b;"><td style="text-align:left;">Total</td><td colspan="3">2,480</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison with Previous Benchmarks -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Comparison with Existing Benchmarks</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:left;">Benchmark</th>
+              <th># Samples</th>
+              <th># Visual Concepts</th>
+              <th>Taxonomy</th>
+              <th>Tasks</th>
+              <th>Analytical</th>
+              <th>Robustness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="text-align:left;">ShanghaiTech</td><td>1,198</td><td>1</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr><td style="text-align:left;">NWPU</td><td>5,109</td><td>1</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr><td style="text-align:left;">JHU-CROWD++</td><td>4,372</td><td>1</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr><td style="text-align:left;">CARPK</td><td>1,148</td><td>1</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr><td style="text-align:left;">FSC-147</td><td>6,135</td><td>147</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr><td style="text-align:left;">CountBench</td><td>488</td><td>231</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr><td style="text-align:left;">PixMo-Count</td><td>540</td><td>60</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr><td style="text-align:left;">CountQA</td><td>1,528</td><td>534</td><td>No</td><td>1</td><td>&times;</td><td>&times;</td></tr>
+            <tr style="font-weight:700; background:#eef2ff;"><td style="text-align:left;">HoloCount (Ours)</td><td>2,480</td><td>1,481</td><td>Yes</td><td>20</td><td>&checkmark;</td><td>&checkmark;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@inproceedings{deng2026holocount,
+  title={HoloCount: A Holistic Visual Counting Benchmark for MLLMs},
+  author={Deng, Jinhong and Qiao, Limeng and Wan, Guanglu},
+  year={2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
