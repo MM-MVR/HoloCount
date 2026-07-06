@@ -4,7 +4,7 @@
   <a href="TODO_ARXIV_LINK">
     <img src="https://img.shields.io/badge/arXiv-Paper-red" alt="arXiv">
   </a>
-  <a href="TODO_HUGGINGFACE_LINK">
+  <a href="https://huggingface.co/datasets/MM-MVR/HoloCount">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow" alt="HuggingFace">
   </a>
   <a href="https://kinredon.github.io/HoloCount/">
@@ -48,7 +48,7 @@ The dataset is hosted on HuggingFace:
 ```python
 from datasets import load_dataset
 
-dataset = load_dataset("TODO_HF_REPO/HoloCount")
+dataset = load_dataset("MM-MVR/HoloCount")
 ```
 
 ## Citation
