@@ -7,7 +7,7 @@
   <a href="https://huggingface.co/datasets/MM-MVR/HoloCount">
     <img src="https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow" alt="HuggingFace">
   </a>
-  <a href="https://kinredon.github.io/HoloCount/">
+  <a href="https://mm-mvr.github.io/HoloCount/">
     <img src="https://img.shields.io/badge/Project-Page-blue" alt="Project Page">
   </a>
 </p>
