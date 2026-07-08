@@ -57,6 +57,7 @@ dataset = load_dataset("MM-MVR/HoloCount")
 @article{deng2026holocount,
   title={HoloCount: A Holistic Visual Counting Benchmark for MLLMs},
   author={Deng, Jinhong and Qiao, Limeng and Wan, Guanglu},
+  journal={arXiv preprint arXiv:2607.06420},
   year={2026}
 }
 ```
