@@ -1,7 +1,7 @@
 # HoloCount: A Holistic Visual Counting Benchmark for MLLMs
 
 <p align="center">
-  <a href="TODO_ARXIV_LINK">
+  <a href="https://arxiv.org/abs/2607.06420">
     <img src="https://img.shields.io/badge/arXiv-Paper-red" alt="arXiv">
   </a>
   <a href="https://huggingface.co/datasets/MM-MVR/HoloCount">
